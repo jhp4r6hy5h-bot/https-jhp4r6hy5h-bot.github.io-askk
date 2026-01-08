@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dünyanın en güzel kızı - Google Arama</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Product+Sans&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:#fff;
+color:#202124;
+overflow-x:hidden;
+}
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:10px 16px;
+font-size:14px;
+}
+.topbar span{margin-right:15px;color:#5f6368;cursor:pointer}
+.logo{
+font-family:'Product Sans', Arial;
+font-size:36px;
+text-align:center;
+margin-top:120px;
+}
+.search-box{max-width:600px;margin:20px auto}
+.search-box input{
+width:100%;padding:12px 45px;border-radius:24px;
+border:1px solid #dfe1e5;font-size:16px;
+}
+
+/* SONUÇLAR BAŞTA GİZLİ */
+#results{display:none}
+
+.tabs{
+display:flex;gap:20px;border-bottom:1px solid #ebebeb;
+padding:10px 16px;font-size:14px;
+}
+.tabs div{cursor:pointer;padding-bottom:8px}
+.tabs .active{color:#1a73e8;border-bottom:2px solid #1a73e8}
+.suggestion{margin:10px 16px;font-size:14px}
+.suggestion span{color:#d93025;font-weight:bold;cursor:pointer}
+.section{display:none;padding:16px}
+.section.active{display:block}
+
+/* Fotoğraflar */
+.photos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.photos img{width:100%;border-radius:8px;cursor:pointer}
+.caption{font-size:12px;color:#5f6368;text-align:center}
+
+/* Overlay */
+#imageOverlay{
+position:fixed;top:0;left:0;width:100%;height:100%;
+background:rgba(0,0,0,0.95);
+display:none;justify-content:center;align-items:center;
+flex-direction:column;z-index:9999;
+}
+#imageOverlay img{max-width:95%;max-height:85%;border-radius:8px}
+#closeOverlay{
+color:white;font-size:16px;position:absolute;
+top:15px;left:15px;cursor:pointer;
+}
+
+/* Zarf */
+.envelope{font-size:40px;cursor:pointer;text-align:center}
+.letter{display:none;margin-top:10px;font-size:14px;line-height:1.6}
+
+/* Kalpler */
+.heart{
+position:fixed;font-size:20px;color:red;
+animation:float 2s linear forwards;
+}
+@keyframes float{
+from{transform:translateY(0);opacity:1}
+to{transform:translateY(-120px);opacity:0}
+}
+
+/* Maddeler */
+.reason{
+opacity:0;transform:translateX(-30px);
+animation:slideIn .5s forwards;
+margin:6px 0;font-size:14px;
+}
+@keyframes slideIn{to{opacity:1;transform:translateX(0)}}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+<div><span>Gmail</span><span>Görseller</span></div>
+<div><span>☰</span><span>👤</span></div>
+</div>
+
+<div class="logo">Google</div>
+
+<div class="search-box">
+<input id="search" type="text">
+</div>
+
+<!-- SONUÇLAR -->
+<div id="results">
+
+<div class="tabs">
+<div class="active" onclick="openTab(0)">Fotoğraflar</div>
+<div onclick="openTab(1)">Haberler</div>
+<div onclick="openTab(2)">Tarih</div>
+<div onclick="openTab(3)">Müzik</div>
+</div>
+
+<div class="suggestion">
+Bunu mu demek istediniz: <span onclick="hearts()">Nazlı Şen</span>?
+</div>
+
+<!-- FOTOĞRAFLAR -->
+<div class="section active">
+<div class="photos">
+<script>
+for(let i=1;i<=8;i++){
+document.write(`
+<div>
+<img src="foto${i}.jpg" onclick="openOverlay(this.src)">
+<div class="caption">dunyanin.en.guzel.kizi.com</div>
+</div>`)
+}
+</script>
+</div>
+</div>
+
+<!-- HABERLER -->
+<div class="section">
+<div class="envelope" onclick="openLetter()">✉️<br>Bu zarfı aç!</div>
+<div class="letter" id="letter">
+İYİ Kİ DOĞDUN SEVGİLİM ❤️<br>
+SENİ ÇOK SEVİYORUM<br>
+İYİ Kİ SENİNLE TANIŞMIŞIM<br>
+İYİ Kİ HAYATIMA GİRDİN<br>
+İYİ Kİ VARSIN<br>
+HEP BENİMLE KALMAN VE<br>
+MUTLULUĞUMUZUN DAİM OLMASI DİLEĞİYLE..
+</div>
+
+<h3>Seninle Neden mi Sevgiliyim..</h3>
+<div id="reasons"></div>
+</div>
+
+<!-- TARİH -->
+<div class="section">
+⏳ <b>Zaman seninle güzel...</b>
+<div id="counter"></div>
+</div>
+
+<!-- MÜZİK -->
+<div class="section">
+<p>Her dinlediğimde sözlerinde seni buluyorum</p>
+<button onclick="toggleMusic()">▶ / ⏸</button>
+<audio id="music" src="sarki.mp3"></audio>
+</div>
+
+</div>
+
+<!-- OVERLAY -->
+<div id="imageOverlay">
+<div id="closeOverlay" onclick="closeOverlay()">← Geri</div>
+<img id="overlayImg">
+</div>
+
+<script>
+function openTab(i){
+document.querySelectorAll('.tabs div').forEach(t=>t.classList.remove('active'))
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'))
+document.querySelectorAll('.tabs div')[i].classList.add('active')
+document.querySelectorAll('.section')[i].classList.add('active')
+}
+
+/* GOOGLE GİRİŞ YAZI + ARAMA */
+let txt="dünyanın en güzel kızı",i=0;
+let typing=setInterval(()=>{
+search.value+=txt[i++];
+if(i===txt.length){
+clearInterval(typing);
+setTimeout(()=>{
+document.getElementById("results").style.display="block";
+window.scrollTo(0,0);
+},600);
+}
+},80);
+
+/* Overlay */
+function openOverlay(src){
+overlayImg.src=src;
+imageOverlay.style.display="flex";
+}
+function closeOverlay(){
+imageOverlay.style.display="none";
+}
+
+/* Zarf */
+function openLetter(){
+letter.style.display="block";
+}
+
+/* Kalpler */
+function hearts(){
+for(let i=0;i<20;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.top="80%";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),2000);
+}
+}
+
+/* Sayaç */
+const start=new Date("2025-07-16T13:00:00");
+setInterval(()=>{
+let d=new Date()-start;
+counter.innerText=
+`${Math.floor(d/86400000)} Gün ${Math.floor(d/3600000)%24} Saat
+${Math.floor(d/60000)%60} Dakika ${Math.floor(d/1000)%60} Saniye`;
+},1000)
+
+/* Müzik */
+function toggleMusic(){
+music.paused?music.play():music.pause();
+}
+
+/* 100 MADDE */
+const reasonsText = [
+"Gözlerinin içine baktığımda dünyayı unuttuğum için.",
+"Gülüşün, en karanlık günümü bile aydınlattığı için.",
+"Sadece sesini duyduğumda bile huzur bulduğum için.",
+"Beni olduğum gibi kabul ettiğin için.",
+"Ellerini tuttuğumda kendimi güvende hissettiğim için.",
+"En saçma şakalarıma bile güldüğün için.",
+"Hayatımın her anında yanımda olacağını bildiğim için.",
+"Dünyanın en güzel kızı olduğun halde kalbinin güzelliği için.",
+"Bana 'biz' olmayı öğrettiğin için.",
+"Seninle sıradan günlerin bile özel olduğu için.",
+"Bakışların içimi ısıttığı için.",
+"En mutsuz anımda beni güldürdüğün için.",
+"Hayallerimi desteklediğin için.",
+"Kokun huzur verdiği için.",
+"Seninle susmanın bile keyifli olduğu için.",
+"Geleceğimde hep sen olduğun için.",
+"Kalbin yüzüne yansıdığı için.",
+"Benimle her anı paylaştığın için.",
+"Nazınla bile beni kendine aşık ettiğin için.",
+"Kavgadan sonra barışmanın huzuru için.",
+"Sabah aklıma gelen ilk şey olduğun için.",
+"Uykunda bile güzel olduğun için.",
+"Saçlarının kokusunda huzur bulduğum için.",
+"Bana sevmeyi öğrettiğin için.",
+"Seninle her şeyin anlamlı olduğu için.",
+"Bir bakışınla beni anladığın için.",
+"Şarkılarda seni bulduğum için.",
+"Kalbim senin yanında hızlı attığı için.",
+"En yakın dostum olduğun için.",
+"Tüm güzellikleri bir yüzde topladığın için.",
+"Merhametin için.",
+"Çocuksu ruhun için.",
+"Benimle hayal kurduğun için.",
+"Zor anlarımda liman olduğun için.",
+"Her baktığımda yeniden aşık olduğum için.",
+"Beni dünyanın en şanslı erkeği hissettirdiğin için.",
+"Hayatıma renk kattığın için.",
+"Her halinle mükemmel olduğun için.",
+"Ses tonunun huzur vermesi için.",
+"Aramızdaki o özel bağ için.",
+"Beni tamamladığın için.",
+"Sabrın için.",
+"Sadece benim olduğun için.",
+"Seninle yaşlanma hayali için.",
+"Kalbinde bana yer verdiğin için.",
+"Şefkatin için.",
+"Gülüşünün dünyayı güzelleştirmesi için.",
+"Seninle her yere gidebileceğimi bildiğim için.",
+"Küçük sürprizlerin için.",
+"Omzunda huzur bulduğum için.",
+"Gözlerinde kaybolduğum için.",
+"Birlikte izlediğimiz filmler için.",
+"Ellerinin sıcaklığı için.",
+"Fedakarlıkların için.",
+"Beni daha iyi biri yaptığın için.",
+"İlk günkü heyecanı yaşattığın için.",
+"Seninle geçen her saniye için.",
+"Beni özel hissettirdiğin için.",
+"Her şeyden tatlı olduğun için.",
+"Zekana hayran olduğum için.",
+"Benimle ağladığın için.",
+"Hayatımdaki en doğru karar olduğun için.",
+"Kalbinde beni hissettiğin için.",
+"Rüyalarımı güzelleştirdiğin için.",
+"Dürüstlüğün için.",
+"Sırlarımı paylaştığın için.",
+"Yanındayken zamanın durması için.",
+"Göz göze geldiğimizde her şeyin susması için.",
+"En büyük destekçim olduğun için.",
+"Bana bakarken gözlerinin parlaması için.",
+"Sesindeki güven için.",
+"Soğuk günlerde içimi ısıttığın için.",
+"Kurduğumuz dünyayı sevdiğim için.",
+"Bana güvendiğin için.",
+"Senden ayrı kalmanın zor gelmesi için.",
+"Kalbimdeki en özel yer sen olduğu için.",
+"Her mevsimi seninle bahar gibi yaşadığım için.",
+"Gülüşünün bana bulaşması için.",
+"Dünyada senin gibi kimse olmadığı için.",
+"Her tartışmadan sonra sana daha çok bağlandığım için.",
+"Yanındayken kendim olabildiğim için.",
+"Beni her halimle sevdiğin için.",
+"Elimi hiç bırakmadığın için.",
+"Hayatıma anlam kattığın için.",
+"Paylaştığımız tüm ilkler için.",
+"Gelecek planlarımda sen olduğun için.",
+"Aşkı bana öğrettiğin için.",
+"Saçlarının her teline aşık olduğum için.",
+"Bana evimdeymişim gibi hissettirdiğin için.",
+"Anılarımın hepsinde sen olduğun için.",
+"Her bakışında aşk gördüğüm için.",
+"Zarafetin için.",
+"Kalbin benim için attığı için.",
+"Dünyayı senin gözlerinden sevdiğim için.",
+"Her zorluğu seninle aşacağıma inandığım için.",
+"Hayatımın aşkı olduğun için.",
+"Her gün beni yeniden aşık ettiğin için.",
+"İyi ki benim sevgilim olduğun için.",
+"Nazlı olduğun için.",
+"Seni sonsuza kadar seveceğim için."
+];
+
+let idx=0;
+setInterval(()=>{
+if(idx<reasonsText.length){
+let d=document.createElement("div");
+d.className="reason";
+d.innerText=(idx+1)+". "+reasonsText[idx];
+reasons.appendChild(d);
+idx++;
+}
+},700);
+</script>
+
+</body>
+</html>
